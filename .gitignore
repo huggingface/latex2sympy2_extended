@@ -133,3 +133,6 @@ stemgen-solution-engine.zip
 
 # gen/
 src/latex2sympy2_extended/gen/
+
+# galop binary downloaded by scripts/compile.sh
+.galop/

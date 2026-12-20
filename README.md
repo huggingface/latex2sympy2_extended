@@ -6,7 +6,7 @@
 
 `latex2sympy2_extended` parses **LaTeX math expressions** and converts it into the equivalent **SymPy form**. The latex2sympy2_extended is adapted from [OrangeX4/latex2sympy](https://github.com/OrangeX4/latex2sympy).
 
-[ANTLR](http://www.antlr.org/) 4.13.1 is used to generate the parser.
+[ANTLR](http://www.antlr.org/) is used to generate the parser. The lexer and parser `latex2sympy` runs are generated from the same grammar by [galop](https://github.com/martianoff/galop), which builds the same parse trees as ANTLR, faster.
 ## Features
 
 

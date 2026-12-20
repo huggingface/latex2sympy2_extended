@@ -14,10 +14,10 @@ java -jar ../../antlr-4.13.2-complete.jar PS.g4 -o gen/antlr4_13_2
 java -jar ../../antlr-4.11.0-complete.jar PS.g4 -o gen/antlr4_11_0
 java -jar ../../antlr-4.9.3-complete.jar PS.g4 -o gen/antlr4_9_3
 
-# Run galop on the grammar file: PSGalopLexer.py and PSGalopParser.py, the lexer and parser
-# antlr_parser.py uses on runtime 4.13.2 (PSGalopParser subclasses ANTLR's PSParser next to it).
+# Run galop on the grammar file: PSGalopLexer.py and PSGalopParser.py next to each runtime's
+# ANTLR output, the lexer and parser antlr_parser.py uses (PSGalopParser subclasses ANTLR's PSParser).
 # Set GALOP to a galop binary, or the release below is downloaded and its checksum checked.
-GALOP_VERSION=0.14.0
+GALOP_VERSION=0.16.0
 if [ -z "$GALOP" ]; then
     case "$(uname -s)" in
         Linux*) os=linux; ext= ;;
@@ -44,4 +44,6 @@ if [ -z "$GALOP" ]; then
         chmod +x $GALOP
     fi
 fi
-$GALOP -Dlanguage=Python3 -Dflavor=antlr -Xexact-output-dir -o gen/antlr4_13_2 PS.g4 || exit 1
+for out in gen/antlr4_13_2 gen/antlr4_11_0 gen/antlr4_9_3; do
+    $GALOP -Dlanguage=Python3 -Dflavor=antlr -Xexact-output-dir -o $out PS.g4 || exit 1
+done

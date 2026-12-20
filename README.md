@@ -6,7 +6,7 @@
 
 `latex2sympy2_extended` parses **LaTeX math expressions** and converts it into the equivalent **SymPy form**. The latex2sympy2_extended is adapted from [OrangeX4/latex2sympy](https://github.com/OrangeX4/latex2sympy).
 
-[ANTLR](http://www.antlr.org/) is used to generate the parser. With runtime 4.13.2, the lexer and parser are generated from the same grammar by [galop](https://github.com/martianoff/galop), which builds the same parse trees as ANTLR, faster.
+[ANTLR](http://www.antlr.org/) is used to generate the parser. The lexer and parser `latex2sympy` runs are generated from the same grammar by [galop](https://github.com/martianoff/galop), which builds the same parse trees as ANTLR, faster.
 ## Features
 
 
@@ -36,8 +36,6 @@ pip install latex2sympy2_extended[antlr4_13_2]
 ```
 
 **Requirements:** `sympy` and `antlr4-python3-runtime` packages.
-
-The `antlr4_13_2` runtime is the fastest: there `latex2sympy` parses with galop's lexer and parser.
 
 ## Usage
 

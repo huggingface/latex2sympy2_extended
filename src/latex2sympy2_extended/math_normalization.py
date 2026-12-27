@@ -230,7 +230,7 @@ replacements = {name: replacement for name, _, replacement in to_replace_pattern
 command_slash_fix_regex = re.compile(r"\\\\(?=[a-zA-Z])")
 permutation_regex = re.compile(r"\(([a-zA-Z0-9+\-*/\\ ]+?)\)_{([a-zA-Z0-9+\-*/\\ ]+?)}")
 equation_split_regex = re.compile(r"(?<!\\|\<|\!|\>)=")
-unit_superscript_regex = re.compile(r"(\\(?:text|mbox){.*?})(\^\d|\{\^\d\})?$")
+unit_superscript_regex = re.compile(r"(\\(?:text|mbox)\{[^{}]*\})(\^\d|\{\^\d\})?$")
 approx_split_regex = re.compile(r"\\approx")
 
 # Malformed operators regex
@@ -499,9 +499,14 @@ def normalize_latex(text: str, config: NormalizationConfig) -> str:
                 text = eq_parts[-1]
     
     if config.units:
-        # Remove the units and possibly the superscript
+        # Remove trailing unit \text{...}/\mbox{...} and optional superscript,
+        # without breaking nested LaTeX groups such as `\frac{1}{\mathrm{e}}`.
         _text = unit_superscript_regex.sub("", text).strip()
-        if _text != "" and _text != text:
+        if (
+            _text != ""
+            and _text != text
+            and _text.count("{") == _text.count("}")
+        ):
             text = _text
             
         # Remove unit texts

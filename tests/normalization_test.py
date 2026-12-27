@@ -20,6 +20,19 @@ def test_units_normalization():
     assert normalize_latex("1 < ms < 2", config) == "1 < ms < 2"
     assert normalize_latex("3s", config) == "3"
 
+    # Must not eat closing braces of nested LaTeX commands like `\frac{1}{\mathrm{e}}`
+    full_cfg = NormalizationConfig(
+        basic_latex=True,
+        units=True,
+        malformed_operators=True,
+        nits=True,
+        boxed="all",
+        equations=False,
+    )
+    assert normalize_latex(r"1 - \frac{1}{\mathrm{e}}", full_cfg) == r"1 - \frac{1}{\text{e}}"
+    assert normalize_latex(r"1 + \frac{1}{\mathrm{e}}", full_cfg) == r"1 + \frac{1}{\text{e}}"
+    assert normalize_latex(r"15\mbox{ cm}^2", full_cfg) == "15"
+
 def test_boxed_normalization():
     config = NormalizationConfig(
         basic_latex=False,

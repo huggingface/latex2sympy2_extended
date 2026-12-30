@@ -1,4 +1,6 @@
-from latex2sympy2_extended.math_normalization import NormalizationConfig, normalize_latex
+import pytest
+
+from latex2sympy2_extended.math_normalization import NormalizationConfig, extract_boxed_content, normalize_latex
 
 
 def test_units_normalization():
@@ -31,3 +33,15 @@ def test_boxed_normalization():
     )
 
     assert normalize_latex("\\boxed{\\left( 3, \\frac{\\pi}{2} \\right)}.", config) == "\\left( 3, \\frac{\\pi}{2} \\right)"
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("\\boxed{5}\nWait, that is wrong.\n\\boxed{18}", "18"),
+    ("\\boxed{5}. Actually, I made a mistake: \\boxed{18}", "18"),
+    ("\\boxed{5}, wait \\boxed{18}", "18"),
+    # still one answer in several parts
+    ("\\boxed{1} and \\boxed{-2}", "1,-2"),
+    ("\\boxed{(3, 3)} \\text{ for part (a) and } \\boxed{(1, 1)}", "(3, 3),(1, 1)"),
+])
+def test_last_boxed_skips_a_withdrawn_box(text, expected):
+    assert extract_boxed_content(text, mode="last") == expected

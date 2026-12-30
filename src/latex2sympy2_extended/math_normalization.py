@@ -261,6 +261,9 @@ def replace_in_latex(text: str) -> str:
     return to_replace_regex.sub(replace, text)
 
 VALID_SEPARATOR_PATTERN = re.compile(r'\b(and|or)\b|,|;')
+# Words that withdraw the previous box, so the two boxes are not parts of one answer
+CORRECTION_PATTERN = re.compile(r'\b(wait|actually|wrong|incorrect|mistake|correction|instead)\b', re.IGNORECASE)
+
 def extract_boxed_content(text: str, mode: Literal["last", "all"] = "last") -> str:
     """
     Find and extract all \\boxed{...} or \\fbox{...} elements from a string, searching from right to left.
@@ -297,6 +300,9 @@ def extract_boxed_content(text: str, mode: Literal["last", "all"] = "last") -> s
             True if the boxed should be extracted, False otherwise
         """
         between_text = full_text[boxed_end + 1:next_boxed_start]
+        if CORRECTION_PATTERN.search(between_text):
+            return False
+
         # If they are close to each other we allow it
         if len(between_text) < 10:
             return True
